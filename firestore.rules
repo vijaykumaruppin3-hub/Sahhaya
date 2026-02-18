@@ -1,0 +1,30 @@
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Profiles
+    match /profiles/{userId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && request.auth.uid == userId;
+      allow update: if request.auth != null && request.auth.uid == userId 
+                    && (request.resource.data.role == resource.data.role); // Role locked
+    }
+    
+    // Availability
+    match /availability/{slotId} {
+      allow read: if true;
+      allow create, update, delete: if request.auth != null 
+                                    && get(/databases/$(database)/documents/profiles/$(request.auth.uid)).data.role == 'healer';
+    }
+    
+    // Bookings
+    match /bookings/{bookingId} {
+      allow read: if request.auth != null 
+                  && (request.auth.uid == resource.data.user_id || request.auth.uid == resource.data.healer_id);
+      allow create: if request.auth != null;
+      allow update: if request.auth != null 
+                    && (request.auth.uid == resource.data.user_id || request.auth.uid == resource.data.healer_id);
+    }
+  }
+}
