@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "hero-wellness",
-      "description": "Calm wellness background",
-      "imageUrl": "https://images.unsplash.com/photo-1506126613408-eca07ce68773?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxtZWRpdGF0aW9uJTIwbmF0dXJlfGVufDB8fHx8MTc3MTM0MjAwOXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "meditation nature"
+      "description": "Sahhaya Home Background",
+      "imageUrl": "/sahhaya home.jpg",
+      "imageHint": "wellness background"
     },
     {
       "id": "healer-1",
