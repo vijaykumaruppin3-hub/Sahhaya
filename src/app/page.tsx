@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Heart, Shield, Calendar, Sparkles, ChevronRight } from 'lucide-react';
+import { Heart, Shield, Calendar, Sparkles } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -19,7 +19,7 @@ export default function LandingPage() {
         {/* Full Page Hero Section */}
         <section className="relative h-screen flex items-center justify-center overflow-hidden">
           <div className="absolute inset-0 z-0">
-            {heroImage && (
+            {heroImage ? (
               <Image
                 src={heroImage.imageUrl}
                 alt={heroImage.description}
@@ -28,9 +28,11 @@ export default function LandingPage() {
                 className="object-cover"
                 sizes="100vw"
               />
+            ) : (
+              <div className="absolute inset-0 bg-primary/20"></div>
             )}
             {/* Soft overlays for text readability and brand integration */}
-            <div className="absolute inset-0 bg-background/40 backdrop-blur-[2px]"></div>
+            <div className="absolute inset-0 bg-background/50 backdrop-blur-[2px]"></div>
             <div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/20 to-background"></div>
           </div>
           
@@ -91,28 +93,6 @@ export default function LandingPage() {
                   </CardContent>
                 </Card>
               ))}
-            </div>
-          </div>
-        </section>
-
-        {/* CTA Section */}
-        <section className="py-32">
-          <div className="container px-4 mx-auto">
-            <div className="bg-primary/5 rounded-[4rem] p-16 md:p-32 text-center relative overflow-hidden border border-primary/10">
-              <div className="relative z-10">
-                <div className="bg-accent/20 w-24 h-24 rounded-3xl flex items-center justify-center mx-auto mb-10 shadow-inner">
-                  <Sparkles className="h-12 w-12 text-accent" />
-                </div>
-                <h2 className="text-4xl md:text-7xl font-headline font-bold mb-10">Ready to find your balance?</h2>
-                <p className="text-xl md:text-3xl text-muted-foreground mb-16 max-w-2xl mx-auto leading-relaxed font-medium">
-                  Join a community dedicated to growth and healing. Your first session is just a few clicks away.
-                </p>
-                <Button asChild size="lg" className="rounded-full px-20 py-10 text-2xl bg-foreground text-background hover:bg-foreground/90 shadow-2xl transition-transform hover:scale-105">
-                  <Link href="/auth">Start Your Journey</Link>
-                </Button>
-              </div>
-              <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-accent/10 rounded-full blur-[120px] translate-y-1/2 translate-x-1/2"></div>
-              <div className="absolute top-0 left-0 w-80 h-80 bg-primary/10 rounded-full blur-[100px] -translate-y-1/2 -translate-x-1/2"></div>
             </div>
           </div>
         </section>
