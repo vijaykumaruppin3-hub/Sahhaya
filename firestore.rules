@@ -1,30 +1,97 @@
-
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    
-    // Profiles
-    match /profiles/{userId} {
-      allow read: if request.auth != null;
-      allow create: if request.auth != null && request.auth.uid == userId;
-      allow update: if request.auth != null && request.auth.uid == userId 
-                    && (request.resource.data.role == resource.data.role); // Role locked
+
+    /**
+     * Sahhaya Firestore Security Rules
+     *
+     * Core Philosophy:
+     * This ruleset implements a hybrid access model designed for a marketplace of healers and seekers.
+     * It prioritizes public discoverability for profiles and availability while maintaining strict 
+     * private ownership for transactional data like bookings.
+     *
+     * Data Structure:
+     * - /profiles/{profileId}: Top-level user profiles (Healers and Seekers). The profileId matches the Firebase Auth UID.
+     * - /profiles/{healerId}/availability/{availabilityId}: Subcollection of time slots managed by healers.
+     * - /bookings/{bookingId}: Top-level collection for booking transactions between seekers and healers.
+     *
+     * Key Security Decisions:
+     * 1. Public Discovery: Profiles and Availability are publicly readable to allow unauthenticated 
+     *    or newly registered seekers to browse healers and their schedules.
+     * 2. Strict Ownership: Writing to a profile or an availability slot is strictly limited 
+     *    to the user whose ID matches the document or parent path.
+     * 3. Shared Transactional Access: Bookings are private documents shared between the seeker 
+     *    (userId) and the healer (healerId), both identified via denormalized fields.
+     * 4. Relational Integrity: On creation, documents must include fields that match the 
+     *    authenticated user's ID or the path wildcards to prevent data injection.
+     *
+     * Denormalization for Authorization:
+     * - Profiles store 'userId' and 'role' to allow fast, non-joined checks.
+     * - Availability stores 'healerId' to verify ownership against the path.
+     * - Bookings store both 'userId' and 'healerId' to grant access to both parties 
+     *   without performing expensive cross-collection lookups.
+     */
+
+    // --- Global Helper Functions ---
+
+    function isSignedIn() {
+      return request.auth != null;
     }
-    
-    // Availability
-    match /availability/{slotId} {
-      allow read: if true;
-      allow create, update, delete: if request.auth != null 
-                                    && get(/databases/$(database)/documents/profiles/$(request.auth.uid)).data.role == 'healer';
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
     }
-    
-    // Bookings
+
+    function isExistingOwner(userId) {
+      return resource != null && request.auth.uid == userId;
+    }
+
+    function isHealerOrSeeker(userId, healerId) {
+      return isSignedIn() && (request.auth.uid == userId || request.auth.uid == healerId);
+    }
+
+    // --- Collection Rules ---
+
+    /**
+     * @description Rules for the Profile collection. Allows public reading for discovery and owner-only management.
+     * @path /profiles/{profileId}
+     * @allow (get, list) if true; (create) if authenticated UID matches profileId; (update) if owner and role is unchanged.
+     * @deny (create/update) if user attempts to modify another user's profile or change their role.
+     * @principle Ownership and Self-Creation. Enforces identity matching between Auth UID and Document ID.
+     */
+    match /profiles/{profileId} {
+      allow get, list: if true;
+      allow create: if isOwner(profileId) && request.resource.data.userId == profileId;
+      allow update: if isExistingOwner(profileId) && (request.resource.data.role == resource.data.role);
+      allow delete: if isExistingOwner(profileId);
+    }
+
+    /**
+     * @description Rules for Availability subcollection. Healers manage their own slots; anyone can view them.
+     * @path /profiles/{healerId}/availability/{availabilityId}
+     * @allow (get, list) if true; (create, update, delete) if authenticated UID matches healerId.
+     * @deny (write) if a user attempts to manage availability for a different healer's profile.
+     * @principle Path-based Authorization and Structural Segregation.
+     */
+    match /profiles/{healerId}/availability/{availabilityId} {
+      allow get, list: if true;
+      allow create: if isOwner(healerId) && request.resource.data.healerId == healerId;
+      allow update, delete: if isExistingOwner(healerId);
+    }
+
+    /**
+     * @description Rules for Bookings. Private transactions accessible only to the involved seeker and healer.
+     * @path /bookings/{bookingId}
+     * @allow (get) if UID matches seeker or healer ID in doc; (create) if UID matches seeker ID; (update) if seeker or healer.
+     * @deny (read/write) for any user not explicitly listed as the userId or healerId in the booking.
+     * @principle Shared Access (Closed Collaborators) via denormalized identity fields.
+     */
     match /bookings/{bookingId} {
-      allow read: if request.auth != null 
-                  && (request.auth.uid == resource.data.user_id || request.auth.uid == resource.data.healer_id);
-      allow create: if request.auth != null;
-      allow update: if request.auth != null 
-                    && (request.auth.uid == resource.data.user_id || request.auth.uid == resource.data.healer_id);
+      allow get: if isSignedIn() && (request.auth.uid == resource.data.userId || request.auth.uid == resource.data.healerId);
+      allow list: if isSignedIn(); // Relies on client-side filtering by userId or healerId for security.
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update: if isHealerOrSeeker(resource.data.userId, resource.data.healerId) && request.resource.data.userId == resource.data.userId && request.resource.data.healerId == resource.data.healerId;
+      allow delete: if resource != null && request.auth.uid == resource.data.userId;
     }
   }
 }

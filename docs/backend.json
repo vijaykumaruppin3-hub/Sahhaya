@@ -1,0 +1,261 @@
+{
+  "entities": {
+    "Profile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Profile",
+      "type": "object",
+      "description": "Stores detailed information about users, differentiating between 'Seekers' and 'Healers' and their respective attributes.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Profile entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the Firebase Authentication user ID. (Relationship: FirebaseUser 1:1 Profile)"
+        },
+        "fullName": {
+          "type": "string",
+          "description": "The full name of the user."
+        },
+        "role": {
+          "type": "string",
+          "description": "The role of the user, either 'user' (Seeker) or 'healer'. This field is immutable after creation."
+        },
+        "firstName": {
+          "type": "string",
+          "description": "The first name of the user."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "The last name of the user."
+        },
+        "age": {
+          "type": "number",
+          "description": "The age of the user."
+        },
+        "bio": {
+          "type": "string",
+          "description": "A brief biographical description of the user, primarily used for healers to describe themselves."
+        },
+        "specialty": {
+          "type": "string",
+          "description": "The primary specialty or area of expertise for a healer."
+        },
+        "services": {
+          "type": "array",
+          "description": "A list of services offered by the healer from a predefined selection.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "charges": {
+          "type": "number",
+          "description": "The per-session charge for a healer (e.g., in local currency units)."
+        },
+        "certifications": {
+          "type": "array",
+          "description": "A list of certifications or qualifications held by the healer.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "languages": {
+          "type": "array",
+          "description": "A list of languages spoken by the user, particularly relevant for healers serving diverse clients.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "city": {
+          "type": "string",
+          "description": "The city where the user is located."
+        },
+        "country": {
+          "type": "string",
+          "description": "The country where the user is located."
+        },
+        "experienceYears": {
+          "type": "number",
+          "description": "The number of years of professional experience, specifically for healers."
+        },
+        "avatarUrl": {
+          "type": "string",
+          "description": "URL to the user's profile avatar image, typically stored in Firebase Storage.",
+          "format": "uri"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the profile was created.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "fullName",
+        "role",
+        "firstName",
+        "lastName",
+        "createdAt"
+      ]
+    },
+    "Availability": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Availability",
+      "type": "object",
+      "description": "Manages time slots when a healer is available for sessions, ensuring no overlaps.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Availability slot."
+        },
+        "healerId": {
+          "type": "string",
+          "description": "Reference to the Healer's Profile ID. (Relationship: Profile 1:N Availability)"
+        },
+        "date": {
+          "type": "string",
+          "description": "The date of the availability slot (e.g., YYYY-MM-DD).",
+          "format": "date"
+        },
+        "startTime": {
+          "type": "string",
+          "description": "The start time of the availability slot (e.g., HH:MM). Must be less than endTime.",
+          "format": "time"
+        },
+        "endTime": {
+          "type": "string",
+          "description": "The end time of the availability slot (e.g., HH:MM). Must be greater than startTime.",
+          "format": "time"
+        },
+        "isBooked": {
+          "type": "boolean",
+          "description": "Indicates if the availability slot has been booked by a user. Defaults to false upon creation."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the availability slot was created.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "healerId",
+        "date",
+        "startTime",
+        "endTime",
+        "isBooked",
+        "createdAt"
+      ]
+    },
+    "Booking": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Booking",
+      "type": "object",
+      "description": "Records a session booking request made by a Seeker with a Healer, managing its status and linking to availability.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Booking entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the Seeker's Profile ID who initiated the booking. (Relationship: Profile 1:N Booking)"
+        },
+        "healerId": {
+          "type": "string",
+          "description": "Reference to the Healer's Profile ID for whom the booking is made. (Relationship: Profile 1:N Booking)"
+        },
+        "availabilityId": {
+          "type": "string",
+          "description": "Reference to the specific Availability slot that has been booked. (Relationship: Availability 1:1 Booking)"
+        },
+        "status": {
+          "type": "string",
+          "description": "The current status of the booking (e.g., 'pending', 'approved', 'rejected')."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Any additional notes or requests provided by the user during the booking process."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the booking was created.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "healerId",
+        "availabilityId",
+        "status",
+        "createdAt"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/profiles/{profileId}",
+        "definition": {
+          "entityName": "Profile",
+          "schema": {
+            "$ref": "#/backend/entities/Profile"
+          },
+          "description": "Stores user profiles, either 'user' (seeker) or 'healer'. The `profileId` corresponds directly to the Firebase Auth `uid`. Includes denormalized 'userId' (matching 'profileId') and 'role' for authorization independence.",
+          "params": [
+            {
+              "name": "profileId",
+              "description": "The unique identifier for the user's profile, matching their Firebase Authentication UID."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/profiles/{healerId}/availability/{availabilityId}",
+        "definition": {
+          "entityName": "Availability",
+          "schema": {
+            "$ref": "#/backend/entities/Availability"
+          },
+          "description": "Manages time slots when a healer is available. Nested under the healer's profile. Includes denormalized 'healerId' in path and document for authorization independence.",
+          "params": [
+            {
+              "name": "healerId",
+              "description": "The unique identifier of the healer whose availability is being managed, matching their Profile ID."
+            },
+            {
+              "name": "availabilityId",
+              "description": "The unique identifier for a specific availability time slot."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/bookings/{bookingId}",
+        "definition": {
+          "entityName": "Booking",
+          "schema": {
+            "$ref": "#/backend/entities/Booking"
+          },
+          "description": "Records session booking requests. A top-level collection to facilitate independent queries by both seekers and healers. Includes denormalized 'userId' and 'healerId' for authorization independence.",
+          "params": [
+            {
+              "name": "bookingId",
+              "description": "The unique identifier for the booking request."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The recommended Firestore structure is designed to adhere strictly to the core design principles, particularly Authorization Independence and supporting Queryable Access Patterns (QAPs), while maintaining clear intent and structural segregation.\n\n1.  **Profiles (`/profiles/{profileId}`):** This top-level collection stores all user profiles, whether they are 'user' (seeker) or 'healer'.\n    *   **Authorization Independence:** Each `Profile` document's ID (`profileId`) is directly tied to the Firebase Authentication `uid`. The document itself contains `userId` (which is equal to `profileId`) and `role`. This allows security rules to authorize access based on `request.auth.uid == profileId` for owner-specific operations, and `resource.data.role` for role-based permissions, without needing any `get()` operations to check parent documents or other user data. This is crucial for atomic profile creation during signup.\n    *   **QAPs:** The `/profiles` collection supports discovery. Seekers can query for healers using `collection('profiles').where('role', '==', 'healer')` to browse the healer directory. This is a secure and efficient QAP. Individual profiles can be read securely based on their `profileId`.\n    *   **Structural Segregation:** All documents in this collection represent a user profile, ensuring a homogeneous security posture. The `role` field differentiates access levels for certain functionalities but the document's inherent ownership and purpose are consistent.\n\n2.  **Availability (`/profiles/{healerId}/availability/{availabilityId}`):** This is a subcollection nested under the `healerId`'s profile.\n    *   **Authorization Independence:** The `healerId` is explicitly part of the document path, making it immediately available to security rules. Additionally, the `Availability` document itself contains `healerId`. This denormalization means rules can directly check `request.auth.uid == healerId` (from the path wildcard or document field) to ensure only the owning healer can manage their availability, or that a seeker is querying availability for a *known* healer. No `get()` calls to the parent `Profile` document are needed for authorization.\n    *   **QAPs:** This structure enables QAPs for both healers and seekers. Healers can list their own availability using `collection('profiles').doc(request.auth.uid).collection('availability').get()`. Seekers can query a specific healer's availability by knowing their `healerId` (e.g., `collection('profiles').doc(healerId).collection('availability').where('isBooked', '==', false).get()`), which is a secure and performant pattern.\n    *   **Structural Segregation:** All documents within a given `/profiles/{healerId}/availability` subcollection are availability slots for that specific healer, maintaining a consistent security context for those documents.\n\n3.  **Bookings (`/bookings/{bookingId}`):** This is a top-level collection for all booking transactions.\n    *   **Authorization Independence:** Each `Booking` document explicitly contains `userId` (the seeker) and `healerId`. This critical denormalization allows security rules to directly check `request.auth.uid == resource.data.userId` (for seeker actions) or `request.auth.uid == resource.data.healerId` (for healer actions) for any `read`, `update`, or `delete` operation on a booking. This eliminates `get()` calls to parent `Profile` or `Availability` documents, enabling atomic booking creation and status updates without complex rule dependencies.\n    *   **QAPs:** The top-level `bookings` collection facilitates two primary secure QAPs:\n        *   **Seeker's Bookings:** `collection('bookings').where('userId', '==', request.auth.uid).get()`. This allows a seeker to view all their bookings.\n        *   **Healer's Requests:** `collection('bookings').where('healerId', '==', request.auth.uid).get()`. This allows a healer to view all booking requests made for them.\n        Both are efficient and secure `list` operations, crucial for role-based dashboards.\n    *   **Structural Segregation:** `Booking` documents are independent transactional records, not hierarchically dependent data, making a top-level collection appropriate and simplifying rules for multi-party access."
+  }
+}
