@@ -2,27 +2,27 @@
   "placeholderImages": [
     {
       "id": "hero-wellness",
-      "description": "Sahhaya Home Background",
-      "imageUrl": "/sahhaya home.jpg",
-      "imageHint": "wellness background"
+      "description": "Sahhaya Wellness Hero Background",
+      "imageUrl": "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&q=80&w=2000",
+      "imageHint": "wellness meditation"
     },
     {
       "id": "healer-1",
-      "description": "Professional healer portrait",
-      "imageUrl": "https://images.unsplash.com/photo-1607529378676-a20456ee2f6b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxwZXJzb24lMjBzbWlsaW5nfGVufDB8fHx8MTc3MTM1Njk2OHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "person smiling"
+      "description": "Professional healer portrait 1",
+      "imageUrl": "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&q=80&w=1000",
+      "imageHint": "yoga instructor"
     },
     {
       "id": "healer-2",
-      "description": "Professional healer portrait",
-      "imageUrl": "https://images.unsplash.com/photo-1732204662850-d35c419b6862?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwZXJzb24lMjBjYWxtfGVufDB8fHx8MTc3MTM5OTY4NXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "person calm"
+      "description": "Professional healer portrait 2",
+      "imageUrl": "https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&q=80&w=1000",
+      "imageHint": "doctor smiling"
     },
     {
       "id": "healer-3",
-      "description": "Professional healer portrait",
-      "imageUrl": "https://images.unsplash.com/photo-1512291505839-65ba15729a48?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxob2xpc3RpYyUyMHByYWN0aXRpb25lcnxlbnwwfHx8fDE3NzEzOTk2ODV8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "holistic practitioner"
+      "description": "Professional healer portrait 3",
+      "imageUrl": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=1000",
+      "imageHint": "meditation expert"
     }
   ]
 }

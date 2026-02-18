@@ -5,31 +5,27 @@
 
 @layer base {
   :root {
-    --background: 206 100% 98%;
-    --foreground: 200 50% 10%;
+    /* Soothing Wellness Palette */
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
     --card: 0 0% 100%;
-    --card-foreground: 200 50% 10%;
+    --card-foreground: 222 47% 11%;
     --popover: 0 0% 100%;
-    --popover-foreground: 200 50% 10%;
-    --primary: 199 66% 77%;
-    --primary-foreground: 199 66% 15%;
-    --secondary: 265 53% 90%;
-    --secondary-foreground: 265 53% 20%;
-    --muted: 206 40% 94%;
-    --muted-foreground: 206 20% 40%;
-    --accent: 265 53% 76%;
-    --accent-foreground: 265 53% 15%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 206 30% 90%;
-    --input: 206 30% 90%;
-    --ring: 199 66% 77%;
-    --radius: 1rem;
-  }
-  .dark {
-    --background: 200 50% 3.9%;
-    --foreground: 0 0% 98%;
-    /* Standard dark variants would follow here if requested, sticking to light-theme wellness vibe for now */
+    --popover-foreground: 222 47% 11%;
+    --primary: 184 45% 75%;
+    --primary-foreground: 184 45% 15%;
+    --secondary: 260 40% 94%;
+    --secondary-foreground: 260 40% 20%;
+    --muted: 210 40% 94%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 262 50% 75%;
+    --accent-foreground: 262 50% 15%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 184 45% 75%;
+    --radius: 1.5rem;
   }
 }
 
@@ -38,9 +34,18 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground font-body;
+    @apply bg-background text-foreground font-body antialiased;
   }
   h1, h2, h3, h4, h5, h6 {
-    @apply font-headline;
+    @apply font-headline tracking-tight;
   }
+}
+
+/* Custom Utilities for Wellness Vibe */
+.glass {
+  @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-sm;
+}
+
+.wellness-shadow {
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.05);
 }
