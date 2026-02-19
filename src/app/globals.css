@@ -5,8 +5,8 @@
 
 @layer base {
   :root {
-    /* Wellness Palette: Cream + Green + Light Orange */
-    --background: 40 40% 97%; /* Warm Cream */
+    /* Wellness Palette: Cream + Sage Green + Soft Orange */
+    --background: 40 40% 98%; /* Warm Cream */
     --foreground: 20 10% 10%;
     
     --card: 0 0% 100%;
