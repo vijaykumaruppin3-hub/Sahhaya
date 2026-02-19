@@ -26,8 +26,8 @@
     --accent: 30 90% 70%; /* Soft Peach / Light Orange */
     --accent-foreground: 30 40% 20%;
     
-    --border: 40 20% 85%;
-    --input: 40 20% 85%;
+    --border: 145 10% 85%;
+    --input: 145 10% 85%;
     --ring: 145 25% 35%;
     
     --radius: 1.5rem;
@@ -55,4 +55,8 @@
 
 .wellness-shadow {
   box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.05);
+}
+
+.hero-overlay {
+  background: linear-gradient(to bottom, rgba(255, 253, 245, 0.2), rgba(255, 253, 245, 0.8));
 }

@@ -11,12 +11,12 @@ export default function LandingPage() {
   const heroImage = PlaceHolderImages.find(img => img.id === 'hero-wellness');
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen bg-background">
       <Navbar />
       
       <main className="flex-1">
         {/* Full Page Hero Section */}
-        <section className="relative h-screen flex items-center justify-center overflow-hidden">
+        <section className="relative h-[90vh] flex items-center justify-center overflow-hidden">
           <div className="absolute inset-0 z-0">
             {heroImage ? (
               <Image
@@ -26,31 +26,32 @@ export default function LandingPage() {
                 priority
                 className="object-cover"
                 sizes="100vw"
+                data-ai-hint="wellness background"
               />
             ) : (
-              <div className="absolute inset-0 bg-primary/20"></div>
+              <div className="absolute inset-0 bg-secondary"></div>
             )}
-            <div className="absolute inset-0 bg-background/40 backdrop-blur-[1px]"></div>
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/10 to-background"></div>
+            <div className="absolute inset-0 bg-background/30 backdrop-blur-[2px]"></div>
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/20 to-background"></div>
           </div>
           
           <div className="container px-4 mx-auto text-center relative z-10">
-            <div className="inline-flex items-center gap-2 px-6 py-2 rounded-full bg-white/60 backdrop-blur-md border border-white/40 mb-8 animate-in fade-in slide-in-from-top-4 duration-1000">
+            <div className="inline-flex items-center gap-2 px-6 py-2 rounded-full bg-white/80 backdrop-blur-md border border-primary/20 mb-8 shadow-sm">
               <Sparkles className="h-4 w-4 text-primary" />
-              <span className="text-sm font-bold tracking-wide uppercase text-foreground/80">Global Healing Community</span>
+              <span className="text-sm font-bold tracking-wide uppercase text-primary">Global Healing Community</span>
             </div>
             
-            <h1 className="text-6xl md:text-9xl font-headline font-bold text-foreground mb-8 leading-tight tracking-tighter">
+            <h1 className="text-5xl md:text-8xl font-headline font-bold text-foreground mb-8 leading-tight tracking-tighter">
               Your Path to <span className="text-primary italic">Balance</span>
             </h1>
-            <p className="text-xl md:text-3xl text-muted-foreground mb-12 max-w-3xl mx-auto font-medium leading-relaxed">
-              Sahhaya connects you with certified healers for transformative online sessions. Find peace and vitality.
+            <p className="text-lg md:text-2xl text-muted-foreground mb-12 max-w-2xl mx-auto font-medium leading-relaxed">
+              Sahhaya connects you with certified holistic healers for transformative online sessions. Find your inner peace today.
             </p>
-            <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
-              <Button asChild size="lg" className="rounded-full px-12 py-8 text-xl bg-primary hover:bg-primary/90 text-primary-foreground shadow-2xl transition-all hover:scale-105">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+              <Button asChild size="lg" className="rounded-full px-10 py-7 text-lg bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg transition-transform hover:scale-105">
                 <Link href="/auth">Find a Healer</Link>
               </Button>
-              <Button asChild variant="outline" size="lg" className="rounded-full px-12 py-8 text-xl border-accent text-accent hover:bg-accent/10 backdrop-blur-sm shadow-xl transition-all hover:scale-105">
+              <Button asChild variant="outline" size="lg" className="rounded-full px-10 py-7 text-lg border-accent text-accent-foreground bg-white/50 hover:bg-accent/10 backdrop-blur-sm transition-transform hover:scale-105">
                 <Link href="/auth?role=healer">Join as a Healer</Link>
               </Button>
             </div>
@@ -58,36 +59,36 @@ export default function LandingPage() {
         </section>
 
         {/* Features Section */}
-        <section className="py-32 bg-background relative z-10">
+        <section className="py-24 bg-background relative z-10">
           <div className="container px-4 mx-auto">
-            <div className="text-center mb-20 max-w-2xl mx-auto">
-              <h2 className="text-4xl md:text-5xl font-headline font-bold mb-6">The Sahhaya Experience</h2>
-              <p className="text-xl text-muted-foreground">Combining ancient wisdom with modern technology.</p>
+            <div className="text-center mb-16 max-w-2xl mx-auto">
+              <h2 className="text-3xl md:text-4xl font-headline font-bold mb-4">The Sahhaya Experience</h2>
+              <p className="text-muted-foreground">Ancient wisdom meets modern convenience.</p>
             </div>
             
-            <div className="grid md:grid-cols-3 gap-10">
+            <div className="grid md:grid-cols-3 gap-8">
               {[
                 {
-                  icon: <Shield className="h-12 w-12 text-primary" />,
+                  icon: <Shield className="h-10 w-10 text-primary" />,
                   title: "Verified Healers",
-                  desc: "Every practitioner undergoes a rigorous certification verification process."
+                  desc: "Every practitioner undergoes a rigorous certification check for your safety."
                 },
                 {
-                  icon: <Calendar className="h-12 w-12 text-accent" />,
+                  icon: <Calendar className="h-10 w-10 text-accent" />,
                   title: "Seamless Booking",
-                  desc: "Easily schedule sessions around your life with our intuitive manager."
+                  desc: "Easily schedule sessions around your busy life with our intuitive tool."
                 },
                 {
-                  icon: <Heart className="h-12 w-12 text-primary" />,
+                  icon: <Heart className="h-10 w-10 text-primary" />,
                   title: "AI Personalization",
-                  desc: "Our matchmaker helps find specialists tailored to your emotional needs."
+                  desc: "Our matchmaker finds specialists tailored to your unique emotional needs."
                 }
               ].map((feature, i) => (
-                <Card key={i} className="border-none bg-white/50 wellness-shadow hover:shadow-2xl transition-all duration-500 rounded-[3rem] p-4 border border-border/50">
-                  <CardContent className="pt-12 pb-10 text-center">
-                    <div className="mb-8 flex justify-center group-hover:scale-110 transition-transform duration-500">{feature.icon}</div>
-                    <h3 className="text-2xl font-bold mb-4">{feature.title}</h3>
-                    <p className="text-lg text-muted-foreground leading-relaxed">{feature.desc}</p>
+                <Card key={i} className="border-none bg-secondary/50 wellness-shadow hover:shadow-md transition-all duration-300 rounded-[2rem] p-2">
+                  <CardContent className="pt-10 pb-8 text-center">
+                    <div className="mb-6 flex justify-center">{feature.icon}</div>
+                    <h3 className="text-xl font-bold mb-3">{feature.title}</h3>
+                    <p className="text-muted-foreground leading-relaxed">{feature.desc}</p>
                   </CardContent>
                 </Card>
               ))}
