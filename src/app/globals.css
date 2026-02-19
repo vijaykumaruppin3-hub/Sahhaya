@@ -1,11 +1,10 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    /* Wellness Palette: Cream + Sage Green + Soft Orange */
+    /* Wellness Palette: Cream Background + Sage Green + Soft Orange */
     --background: 40 40% 98%; /* Warm Cream */
     --foreground: 20 10% 10%;
     
