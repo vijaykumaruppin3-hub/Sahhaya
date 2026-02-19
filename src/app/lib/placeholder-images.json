@@ -1,0 +1,28 @@
+{
+  "placeholderImages": [
+    {
+      "id": "hero-wellness",
+      "description": "Sahhaya Wellness Hero Background",
+      "imageUrl": "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&q=80&w=2000",
+      "imageHint": "wellness meditation"
+    },
+    {
+      "id": "healer-1",
+      "description": "Professional healer portrait 1",
+      "imageUrl": "https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&q=80&w=1000",
+      "imageHint": "yoga instructor"
+    },
+    {
+      "id": "healer-2",
+      "description": "Professional healer portrait 2",
+      "imageUrl": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=1000",
+      "imageHint": "doctor smiling"
+    },
+    {
+      "id": "healer-3",
+      "description": "Professional healer portrait 3",
+      "imageUrl": "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&q=80&w=1000",
+      "imageHint": "meditation expert"
+    }
+  ]
+}

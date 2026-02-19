@@ -24,19 +24,19 @@ export default function LandingPage() {
                 alt={heroImage.description}
                 fill
                 priority
-                className="object-cover"
+                className="object-cover opacity-80"
                 sizes="100vw"
-                data-ai-hint="wellness background"
+                data-ai-hint="wellness meditation"
               />
             ) : (
               <div className="absolute inset-0 bg-secondary"></div>
             )}
-            <div className="absolute inset-0 bg-background/30 backdrop-blur-[2px]"></div>
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/20 to-background"></div>
+            <div className="absolute inset-0 bg-background/20 backdrop-blur-[1px]"></div>
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/10 to-background"></div>
           </div>
           
           <div className="container px-4 mx-auto text-center relative z-10">
-            <div className="inline-flex items-center gap-2 px-6 py-2 rounded-full bg-white/80 backdrop-blur-md border border-primary/20 mb-8 shadow-sm">
+            <div className="inline-flex items-center gap-2 px-6 py-2 rounded-full bg-white/90 backdrop-blur-md border border-primary/20 mb-8 shadow-sm">
               <Sparkles className="h-4 w-4 text-primary" />
               <span className="text-sm font-bold tracking-wide uppercase text-primary">Global Healing Community</span>
             </div>
@@ -51,7 +51,7 @@ export default function LandingPage() {
               <Button asChild size="lg" className="rounded-full px-10 py-7 text-lg bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg transition-transform hover:scale-105">
                 <Link href="/auth">Find a Healer</Link>
               </Button>
-              <Button asChild variant="outline" size="lg" className="rounded-full px-10 py-7 text-lg border-accent text-accent-foreground bg-white/50 hover:bg-accent/10 backdrop-blur-sm transition-transform hover:scale-105">
+              <Button asChild variant="outline" size="lg" className="rounded-full px-10 py-7 text-lg border-accent text-accent-foreground bg-white/80 hover:bg-accent/10 backdrop-blur-sm transition-transform hover:scale-105">
                 <Link href="/auth?role=healer">Join as a Healer</Link>
               </Button>
             </div>
@@ -84,7 +84,7 @@ export default function LandingPage() {
                   desc: "Our matchmaker finds specialists tailored to your unique emotional needs."
                 }
               ].map((feature, i) => (
-                <Card key={i} className="border-none bg-secondary/50 wellness-shadow hover:shadow-md transition-all duration-300 rounded-[2rem] p-2">
+                <Card key={i} className="border-none bg-secondary/30 wellness-shadow hover:shadow-md transition-all duration-300 rounded-[2rem] p-2">
                   <CardContent className="pt-10 pb-8 text-center">
                     <div className="mb-6 flex justify-center">{feature.icon}</div>
                     <h3 className="text-xl font-bold mb-3">{feature.title}</h3>
