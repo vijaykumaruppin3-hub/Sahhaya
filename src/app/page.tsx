@@ -24,15 +24,14 @@ export default function LandingPage() {
                 alt={heroImage.description}
                 fill
                 priority
-                className="object-cover opacity-80"
+                className="object-cover"
                 sizes="100vw"
                 data-ai-hint="wellness meditation"
               />
             ) : (
               <div className="absolute inset-0 bg-secondary"></div>
             )}
-            <div className="absolute inset-0 bg-background/20 backdrop-blur-[1px]"></div>
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/10 to-background"></div>
+            <div className="absolute inset-0 hero-overlay"></div>
           </div>
           
           <div className="container px-4 mx-auto text-center relative z-10">
@@ -63,7 +62,7 @@ export default function LandingPage() {
           <div className="container px-4 mx-auto">
             <div className="text-center mb-16 max-w-2xl mx-auto">
               <h2 className="text-3xl md:text-4xl font-headline font-bold mb-4">The Sahhaya Experience</h2>
-              <p className="text-muted-foreground">Ancient wisdom meets modern convenience.</p>
+              <p className="text-muted-foreground">Ancient wisdom meets modern convenience in a trusted environment.</p>
             </div>
             
             <div className="grid md:grid-cols-3 gap-8">
